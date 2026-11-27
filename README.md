@@ -88,6 +88,6 @@
 | Nama Anggota    | NIM        | Fokus Pengerjaan                                                                                                                                                                                                                 |
 |:----------------|:-----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *Abdul Richard* | *10123905* | Docker Setup, Database & ORM, Auth, Middleware, Layout UI, Dashboard, CRUD Aset, Transaksi Peminjaman (Actions & Policies), Pengujian Manual, ERD, Dokumentasi & Laporan, Deployment ke VPS via CI/CD Github Actions untuk Demo. |
-| *Anggota 2*     | *(NIM)*    | CRUD Kategori (`feat/categories`), Dokumentasi & Laporan.                                                                                                                                                                        |
+| *Iqbal Sheva Maulana*     | *10124163*    | CRUD Kategori (`feat/categories`), Dokumentasi & Laporan.                                                                                                                                                                        |
 
 ---
