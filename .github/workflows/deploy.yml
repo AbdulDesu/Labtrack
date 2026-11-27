@@ -70,8 +70,8 @@ jobs:
             rm -f /tmp/labtrack.tar.gz
             cd ~/docker-services/labtrack
             docker compose up -d --force-recreate
-            docker compose exec -T app php artisan migrate --force
-            docker compose exec -T app php artisan optimize
+            docker compose exec -T labtrack php artisan migrate --force
+            docker compose exec -T labtrack php artisan optimize
             docker image prune -f
 
       - name: Remove IP from DigitalOcean Firewall
