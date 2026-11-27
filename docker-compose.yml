@@ -36,9 +36,9 @@ services:
     container_name: labtrack-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: labtrack
-      POSTGRES_USER: labtrack
-      POSTGRES_PASSWORD: labtrack
+      POSTGRES_DB: ${POSTGRES_DB:-labtrack}
+      POSTGRES_USER: ${POSTGRES_USER:-labtrack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-labtrack}
     ports:
       - "5433:5432"
     volumes:
