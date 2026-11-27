@@ -85,9 +85,9 @@
 
 ## Tim Pengembang
 
-| Nama Anggota    | NIM        | Fokus Pengerjaan |
-|:----------------|:-----------| :--- |
-| *Abdul Richard* | *10123905* | Docker Stack, Database & ORM, Auth, Middleware, Layout UI, Dashboard, CRUD Aset, Transaksi Peminjaman (Actions & Policies) |
-| *Anggota 2*     | *(NIM)*    | CRUD Kategori (`feat/categories`), Pengujian Manual, ERD, Dokumentasi & Laporan |
+| Nama Anggota    | NIM        | Fokus Pengerjaan                                                                                                                                                          |
+|:----------------|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *Abdul Richard* | *10123905* | Docker Setup, Database & ORM, Auth, Middleware, Layout UI, Dashboard, CRUD Aset, Transaksi Peminjaman (Actions & Policies), Pengujian Manual, ERD, Dokumentasi & Laporan. |
+| *Anggota 2*     | *(NIM)*    | CRUD Kategori (`feat/categories`), Dokumentasi & Laporan.                                                                                                                                        |
 
 ---
