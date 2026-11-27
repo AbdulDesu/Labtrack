@@ -1,0 +1,59 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: labtrack-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - labtrack-net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: labtrack-caddy
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - app
+    networks:
+      - labtrack-net
+
+  db:
+    image: postgres:17-alpine
+    container_name: labtrack-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: labtrack
+      POSTGRES_USER: labtrack
+      POSTGRES_PASSWORD: labtrack
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labtrack -d labtrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - labtrack-net
+
+volumes:
+  pgdata:
+
+networks:
+  labtrack-net:
+    driver: bridge

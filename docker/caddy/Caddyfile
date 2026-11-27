@@ -1,0 +1,22 @@
+:80 {
+    root * /var/www/html/public
+    encode zstd gzip
+
+    # Basic Security Headers
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Blokir akses publik ke file sensitif
+    @forbidden {
+        path /.env* /.git* /composer.* /artisan
+    }
+    respond @forbidden 403
+
+    # Proxy ke PHP-FPM (Caddy otomatis menangani Laravel front-controller routing)
+    php_fastcgi app:9000
+    file_server
+}
