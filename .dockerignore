@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.env
+.env.*
+docker/php
+docker/caddy/Caddyfile
+docker-compose.yml
+node_modules/
+vendor/
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests/
+README.md

@@ -1,0 +1,23 @@
+{
+    auto_https off
+    frankenphp
+}
+
+:80 {
+    root * /app/public
+    encode zstd br gzip
+
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    @forbidden {
+        path /.env* /.git* /composer.* /artisan
+    }
+    respond @forbidden 403
+
+    php_server
+}

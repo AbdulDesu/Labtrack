@@ -49,7 +49,7 @@
    cd labtrack
    ```
 
-2. **Salin file environment:**
+2. **Salin contoh file environment, lalu isi .env dengan credentials valid:**
    ```
    cp .env.example .env
    ```
@@ -85,9 +85,9 @@
 
 ## Tim Pengembang
 
-| Nama Anggota    | NIM        | Fokus Pengerjaan                                                                                                                                                          |
-|:----------------|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *Abdul Richard* | *10123905* | Docker Setup, Database & ORM, Auth, Middleware, Layout UI, Dashboard, CRUD Aset, Transaksi Peminjaman (Actions & Policies), Pengujian Manual, ERD, Dokumentasi & Laporan. |
-| *Anggota 2*     | *(NIM)*    | CRUD Kategori (`feat/categories`), Dokumentasi & Laporan.                                                                                                                                        |
+| Nama Anggota    | NIM        | Fokus Pengerjaan                                                                                                                                                                                                                 |
+|:----------------|:-----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *Abdul Richard* | *10123905* | Docker Setup, Database & ORM, Auth, Middleware, Layout UI, Dashboard, CRUD Aset, Transaksi Peminjaman (Actions & Policies), Pengujian Manual, ERD, Dokumentasi & Laporan, Deployment ke VPS via CI/CD Github Actions untuk Demo. |
+| *Anggota 2*     | *(NIM)*    | CRUD Kategori (`feat/categories`), Dokumentasi & Laporan.                                                                                                                                                                        |
 
 ---
