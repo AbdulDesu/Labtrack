@@ -5,6 +5,7 @@ use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 Route::redirect('/', '/dashboard');
 
@@ -14,11 +15,13 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+    
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
 
     // Aset Lab Aksi Write khusus role Admin
     Route::middleware('admin')->group(function () {
@@ -28,12 +31,19 @@ Route::middleware('auth')->group(function () {
         Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
         Route::delete('/items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
 
+        // Manajemen Kategori khusus Admin
+        Route::resource('categories', CategoryController::class)
+        ->except(['index', 'show']);
+
         // Transaksi Peminjaman, Aksi Persetujuan & Pengembalian khusus role Admin
         Route::patch('/borrowings/{borrowing}/approve', [BorrowingController::class, 'approve'])->name('borrowings.approve');
         Route::patch('/borrowings/{borrowing}/reject', [BorrowingController::class, 'reject'])->name('borrowings.reject');
         Route::patch('/borrowings/{borrowing}/return', [BorrowingController::class, 'markReturned'])->name('borrowings.return');
     });
-
+    // Kategori, Read-only untuk Admin & User
+    Route::resource('categories', CategoryController::class)
+    ->only(['index', 'show']);
+    
     // Aset Lab, Read-only untuk Admin & User.
     Route::get('/items', [ItemController::class, 'index'])->name('items.index');
     Route::get('/items/{item}', [ItemController::class, 'show'])->name('items.show');
